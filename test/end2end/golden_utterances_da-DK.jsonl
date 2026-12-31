@@ -14,3 +14,6 @@
 {"utterance": "kan du blinke", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
 {"utterance": "kan du skele", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
 {"utterance": "kan du himle med øjnene", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
+{"utterance": "gæt et ansigt", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent"}
+{"utterance": "lad os lege gæt et ansigt", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent"}
+{"utterance": "lav et ansigt jeg skal gætte", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent"}

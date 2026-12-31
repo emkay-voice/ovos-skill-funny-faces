@@ -14,3 +14,6 @@
 {"utterance": "can you wink", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
 {"utterance": "can you cross your eyes", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
 {"utterance": "roll your eyes", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
+{"utterance": "guess a face", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent"}
+{"utterance": "let's play guess the face", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent"}
+{"utterance": "make a face for me to guess", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent"}

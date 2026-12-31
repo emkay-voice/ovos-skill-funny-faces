@@ -6,20 +6,22 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Sjove ansigter",
-  "description": "Ansigtet på skærmen viser sine ansigter, ét ad gangen, med en tør bemærkning til hvert.",
+  "description": "Ansigtet på skærmen viser sine ansigter, ét ad gangen, med en tør bemærkning til hvert. Eller laver et ansigt, som du skal gætte.",
   "examples": [
     "Vis dine ansigter",
     "Vis alle dine ansigter",
     "Lav et sjovt ansigt",
     "Se overrasket ud",
-    "Kan du blinke"
+    "Kan du blinke",
+    "Gæt et ansigt"
   ],
   "tags": [
     "emkay",
     "face",
     "expressions",
     "fun",
-    "kids"
+    "kids",
+    "game"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
 }

@@ -11,10 +11,13 @@ emits:
     data:
       steps: "[{name, seconds}] – one expression from the screen's list"
       name: "rest – back to the usual face"
+      show: "true with a face – a screen that writes speech bubbles takes a lingering one away, so the face is seen big"
   mycroft.audio.speech.stop:
     when: "\"next\", \"again\" or \"stop\" is said while a remark is being spoken"
   speak:
-    when: a remark for a face, the questions between faces, and the answer when no face is there
+    when: a remark for a face, the questions between faces and in the game, and the answer when no face is there
+  mycroft.mic.listen:
+    when: in the guessing game, after the face is shown, to hear the guess
 
 listens:
   ovos.face.state:
