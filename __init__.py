@@ -166,12 +166,14 @@ class FunnyFacesSkill(ConversationalSkill):
         return self._wake.wait(seconds)
 
     def _show(self, face: str) -> Optional[str]:
-        """One face: on its own, then its remark. Returns what was said meanwhile."""
+        """One face: on its own, then its remark with the usual face, since the face is small
+        behind a speech bubble. Returns what was said meanwhile."""
         self._wake.clear()
         self._command = None
         self._show_face(face)
         if self._pause(FACE_ALONE_SECONDS):
             return self._command
+        self._rest()
         self.speak(self._remark(face), wait=True)
         if self._command or self._pause(AFTER_SECONDS):
             return self._command
@@ -220,20 +222,20 @@ class FunnyFacesSkill(ConversationalSkill):
 
     def _guess(self, face: str, question: str) -> Optional[int]:
         """One face: the question, then the face, big, while it listens. Two tries.
-        1 when guessed, 0 when not, None when stopped."""
-        self._rest()
+        Whatever is said, is said with the usual face. 1 when guessed, 0 when not, None when stopped."""
         for attempt in (1, 2):
+            self._rest()
             self.speak_dialog(question, wait=True)
             if self._stopped:
                 return None
             self._show_face(face)
             answer = self.get_response(num_retries=0)
+            self._rest()
             if self._stopped:
                 return None
             if answer and not self.voc_match(answer, "give_up"):
                 if self.is_right(face, answer):
                     self.speak_dialog("guess_right", wait=True)
-                    self._show_face(face)
                     self.speak(self._remark(face), wait=True)
                     return 1
                 if attempt == 1:
