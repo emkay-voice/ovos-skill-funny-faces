@@ -71,5 +71,21 @@ def faces(log):
     return [x for k, x in log if k == "face"]
 
 
+def shown(log):
+    """The faces shown, without the usual face between them."""
+    return [x for x in faces(log) if x != "rest"]
+
+
+def spoken_with_rest(log):
+    """True when everything said is said with the usual face."""
+    face = "rest"
+    for kind, x in log:
+        if kind == "face":
+            face = x
+        elif kind in ("say", "ask") and face != "rest":
+            return False
+    return True
+
+
 def said(log):
     return [x for k, x in log if k in ("say", "ask")]

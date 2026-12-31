@@ -3,7 +3,7 @@ from ovos_bus_client.message import Message
 
 from ovos_skill_funny_faces import FACES, GUESS_FACES, ROUND
 
-from conftest import faces, said
+from conftest import faces, said, spoken_with_rest
 
 FIRST = GUESS_FACES[:ROUND]          # surprised, laughing, proud, wink, singing
 RIGHT_EN = ["surprised", "it's laughing", "proud", "you're winking", "singing"]
@@ -99,3 +99,9 @@ def test_only_faces_the_screen_has(skill):
 
 def test_every_game_face_is_a_face():
     assert set(GUESS_FACES) <= set(FACES)
+
+
+def test_the_game_speaks_with_the_usual_face(skill):
+    skill.replies = ["happy", "sad"] + RIGHT_EN[1:] + ["no"]
+    skill.handle_guess(Message("x"))
+    assert spoken_with_rest(skill.log)
