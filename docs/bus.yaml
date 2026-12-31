@@ -1,0 +1,27 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  ovos.face.get:
+    when: before showing faces, to learn whether a face is on the screen and which expressions it can draw
+  visage.face.get:
+    when: the same question under visage's name, for a screen that only knows that one
+  ovos.face.expression:
+    when: a face is shown (steps with one expression, held until the next), and rest when the show ends
+    data:
+      steps: "[{name, seconds}] – one expression from the screen's list"
+      name: "rest – back to the usual face"
+  mycroft.audio.speech.stop:
+    when: "\"next\", \"again\" or \"stop\" is said while a remark is being spoken"
+  speak:
+    when: a remark for a face, the questions between faces, and the answer when no face is there
+
+listens:
+  ovos.face.state:
+    does: reads the expressions the screen can draw (available.expression)
+  ovos.face.get.response:
+    does: the same, as the answer to the question
+  visage.face.state:
+    does: the same, under visage's name
+  visage.face.get.response:
+    does: the same, under visage's name

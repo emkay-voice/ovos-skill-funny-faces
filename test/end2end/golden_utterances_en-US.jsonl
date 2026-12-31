@@ -1,0 +1,16 @@
+{"utterance": "show your faces", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent"}
+{"utterance": "show all your faces", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent"}
+{"utterance": "show me your faces", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent"}
+{"utterance": "show us some of your faces", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent"}
+{"utterance": "what faces can you make", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent"}
+{"utterance": "show me all your faces", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent"}
+{"utterance": "make all your faces", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent"}
+{"utterance": "make a funny face", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent"}
+{"utterance": "pull a silly face", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent"}
+{"utterance": "show me a funny face", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent"}
+{"utterance": "can you look surprised", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent"}
+{"utterance": "look tired for me", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent"}
+{"utterance": "make a confused face", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent"}
+{"utterance": "can you wink", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
+{"utterance": "can you cross your eyes", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
+{"utterance": "roll your eyes", "lang": "en-US", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}

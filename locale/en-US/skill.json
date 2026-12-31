@@ -1,0 +1,25 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Funny faces",
+  "description": "The face on the screen shows its faces, one at a time, with a dry remark for each.",
+  "examples": [
+    "Show me your faces",
+    "Show me all your faces",
+    "Make a funny face",
+    "Look surprised for me",
+    "Can you wink"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}

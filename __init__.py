@@ -1,0 +1,265 @@
+# Copyright 2027 emkay-voice
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""Funny faces: the face on the screen shows what it can, one face at a time,
+with a dry remark for each.
+
+Each face is shown on its own first, for a moment, and the remark comes after:
+a screen that writes what is said in a speech bubble makes the face small while
+it speaks, and the face should be seen big.
+
+The faces are asked for with ``ovos.face.expression``. Which ones the screen can
+draw is asked with ``ovos.face.get`` and read from ``ovos.face.state``; when the
+answer has no list, the skill's own list is used. When nothing answers, there is
+no face to show, and the skill says so.
+"""
+import random
+import threading
+from typing import List, Optional
+
+from ovos_bus_client.message import Message
+from ovos_workshop.decorators import intent_handler
+from ovos_workshop.skills.converse import ConversationalSkill
+
+FACE_MESSAGE = "ovos.face.expression"
+#: asked, and the answers heard - OpenVoiceOS' names and visage's
+FACE_ASK = ("ovos.face.get", "visage.face.get")
+FACE_ANSWERS = ("ovos.face.state", "ovos.face.get.response",
+                "visage.face.state", "visage.face.get.response")
+STOP_SPEAKING = "mycroft.audio.speech.stop"
+
+#: The faces on the tour, each with remarks (``face_<name>.dialog``) and the
+#: words for it (``face_<name>.voc``). The names are those on ovos-gui-web's
+#: expressions sheet; a screen without one draws its nearest.
+FACES = [
+    "surprised", "laughing", "proud", "wink", "singing", "loving", "almost",
+    "pondering", "thinking", "panting", "eye-roll", "cross-eyed", "dizzy",
+    "confused", "crazy", "evil", "happy", "sad", "shy", "skeptical", "yawning",
+    "tired", "sleepy",
+]
+#: What a screen can draw but is no face to show off: looks, blinks and rest.
+NOT_FACES = {
+    "rest", "neutral", "blink", "double-blink", "waiting", "working",
+    "look-left", "look-right", "look-up", "look-down",
+    "glance-left", "glance-right", "glance-up", "glance-down",
+}
+
+#: faces in a row before it asks whether you want more
+BATCH = 8
+#: how long a face is shown on its own before the remark
+FACE_ALONE_SECONDS = 2.5
+#: the pause after the remark, before the next face
+AFTER_SECONDS = 1.0
+#: how long the screen may take to say which faces it has
+FACE_ASK_SECONDS = 1.0
+#: a face is held at most this long; the skill sends the next, or rest, before
+HOLD_SECONDS = 20
+
+
+def tour_faces(expressions: Optional[List[str]]) -> List[str]:
+    """The faces to show, from what the screen says it can draw.
+
+    The skill's own faces the screen has, then new ones it has that are no look
+    or blink. Without a list from the screen: the skill's own faces.
+    """
+    if not expressions:
+        return list(FACES)
+    known = [f for f in FACES if f in expressions]
+    new = [e for e in expressions if e not in FACES and e not in NOT_FACES]
+    return known + list(dict.fromkeys(new))
+
+
+class FunnyFacesSkill(ConversationalSkill):
+    """Show the screen's faces: all of them, some, one at random, or one asked for."""
+
+    def initialize(self):
+        self._expressions: Optional[List[str]] = None
+        self._answered = threading.Event()
+        # the show going on, and what was said while it runs
+        self._running = False
+        self._stopped = False
+        self._command: Optional[str] = None
+        self._wake = threading.Event()
+        self._last_line = {}
+        for name in FACE_ANSWERS:
+            self.add_event(name, self.handle_face_state)
+
+    # ------------------------------------------------------------------
+    # which faces the screen has
+    def handle_face_state(self, message: Message):
+        available = (message.data or {}).get("available") or {}
+        expressions = available.get("expression") if isinstance(available, dict) else None
+        self._expressions = list(expressions) if isinstance(expressions, list) else []
+        self._answered.set()
+
+    def available_faces(self) -> Optional[List[str]]:
+        """The faces to show, or None when no face answers."""
+        self._answered.clear()
+        self._expressions = None
+        for name in FACE_ASK:
+            self.bus.emit(Message(name))
+        if not self._answered.wait(FACE_ASK_SECONDS):
+            return None
+        return tour_faces(self._expressions)
+
+    # ------------------------------------------------------------------
+    # what is said
+    def _face_from(self, utterance: str) -> Optional[str]:
+        """The face named in what was said (its words in ``face_<name>.voc``)."""
+        for face in FACES:
+            if self.voc_match(utterance, f"face_{face}"):
+                return face
+        return None
+
+    def _remark(self, face: str) -> str:
+        """A remark for the face, not the one said last time for it."""
+        if face not in FACES:
+            return self.resources.render_dialog("unnamed", {"name": face.replace("-", " ")})
+        lines = self.resources.load_dialog_file(f"face_{face}") or [face]
+        fresh = [line for line in lines if line != self._last_line.get(face)] or lines
+        line = random.choice(fresh)
+        self._last_line[face] = line
+        return line
+
+    # ------------------------------------------------------------------
+    # the face
+    def _show_face(self, face: str):
+        self.bus.emit(Message(FACE_MESSAGE, {"steps": [{"name": face, "seconds": HOLD_SECONDS}]}))
+
+    def _rest(self):
+        self.bus.emit(Message(FACE_MESSAGE, {"name": "rest"}))
+
+    def _pause(self, seconds: float) -> bool:
+        """Wait, unless something is said; True when it was."""
+        return self._wake.wait(seconds)
+
+    def _show(self, face: str) -> Optional[str]:
+        """One face: on its own, then its remark. Returns what was said meanwhile."""
+        self._wake.clear()
+        self._command = None
+        self._show_face(face)
+        if self._pause(FACE_ALONE_SECONDS):
+            return self._command
+        self.speak(self._remark(face), wait=True)
+        if self._command or self._pause(AFTER_SECONDS):
+            return self._command
+        return None
+
+    def _begin(self):
+        self._running = True
+        self._stopped = False
+        self._command = None
+
+    def _end(self):
+        self._running = False
+        self._rest()
+
+    def show(self, faces: List[str], batch: Optional[int] = None):
+        """Show the faces in turn. With a batch, asks after each whether you want more."""
+        self._begin()
+        try:
+            shown = 0
+            i = 0
+            while i < len(faces) and not self._stopped:
+                if batch and shown and shown % batch == 0:
+                    if self.ask_yesno("more") != "yes":
+                        if not self._stopped:
+                            self.speak_dialog("bye")
+                        return
+                    if self._stopped:
+                        return
+                command = self._show(faces[i])
+                if self._stopped:
+                    return
+                if command == "again":
+                    continue
+                i += 1
+                shown += 1
+            if len(faces) > 1 and not self._stopped:
+                self.speak_dialog("all_shown")
+        finally:
+            self._end()
+
+    # ------------------------------------------------------------------
+    # intents
+    @intent_handler("tour.intent")
+    def handle_tour(self, message: Message):
+        faces = self.available_faces()
+        if faces is None:
+            return self.speak_dialog("no_face")
+        random.shuffle(faces)
+        self.speak_dialog("intro", wait=True)
+        self.show(faces, batch=BATCH)
+
+    @intent_handler("tour_all.intent")
+    def handle_tour_all(self, message: Message):
+        faces = self.available_faces()
+        if faces is None:
+            return self.speak_dialog("no_face")
+        self.speak_dialog("intro_all", {"count": len(faces)}, wait=True)
+        self.show(faces)
+
+    @intent_handler("funny.intent")
+    def handle_funny(self, message: Message):
+        faces = self.available_faces()
+        if faces is None:
+            return self.speak_dialog("no_face")
+        self.show([random.choice(faces)])
+
+    @intent_handler("named.intent")
+    @intent_handler("verb.intent")
+    def handle_named(self, message: Message):
+        said = " ".join(filter(None, [message.data.get("face"), message.data.get("utterance")]))
+        face = self._face_from(said)
+        if face is None:
+            return self.speak_dialog("unknown_face")
+        if self.available_faces() is None:
+            return self.speak_dialog("no_face")
+        self.show([face])
+
+    # ------------------------------------------------------------------
+    # "again", "next" and "stop" while the faces are shown
+    def _command_in(self, message: Message) -> Optional[str]:
+        lang = message.data.get("lang") or self.lang
+        for utterance in message.data.get("utterances") or []:
+            for command in ("stop", "again", "next"):
+                if self.voc_match(utterance, command, lang=lang):
+                    return command
+        return None
+
+    def can_converse(self, message: Message) -> bool:
+        return self._running and self._command_in(message) is not None
+
+    def converse(self, message: Message) -> bool:
+        command = self._command_in(message) if self._running else None
+        if command is None:
+            return False
+        if command == "stop":
+            self.stop()
+        else:
+            self._command = command
+            self.bus.emit(Message(STOP_SPEAKING))
+            self._wake.set()
+        return True
+
+    def can_stop(self, message: Message) -> bool:
+        return self._running
+
+    def stop(self):
+        if not self._running:
+            return False
+        self._stopped = True
+        self._command = "stop"
+        self.bus.emit(Message(STOP_SPEAKING))
+        self._wake.set()
+        return True

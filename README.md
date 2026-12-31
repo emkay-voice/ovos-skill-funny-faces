@@ -1,0 +1,60 @@
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png' card_color='#FF7043' width='50' height='50' style='vertical-align:bottom'/> Funny Faces
+
+The face on the screen shows its faces, one at a time, with a dry remark for each. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS with a face on its screen.
+
+> **Alpha** – it works, but it may still change. Only English and Danish so far.
+
+## Examples
+
+- "Show me your faces" – eight faces at random, then it asks whether you want more
+- "Show me all your faces" – every face it has
+- "Make a funny face" – one face at random
+- "Look surprised for me", "Make a sleepy face" – the face you ask for
+- "Can you wink?", "Can you cross your eyes?", "Can you roll your eyes?"
+
+While the faces are shown:
+
+- "Again" – the same face once more, with another remark
+- "Next" – on to the next face
+- "Stop" – it stops at once
+
+It always ends with its usual face.
+
+## How it works
+
+- **The face first, then the remark.** Each face is shown on its own for a couple of seconds before the remark is
+  said. A screen that writes what is said in a speech bubble (as [ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web)
+  does) makes the face small while it speaks, so the face is seen big first.
+- **The screen says which faces it has.** Before it starts, the skill asks with `ovos.face.get` and reads the list
+  of expressions from `ovos.face.state`. When the answer has no list, it uses its own. A face the screen has that the
+  skill has no remarks for is shown with its name.
+- **No face, no faces.** When nothing answers, there is no face on the screen. The skill says so, with a straight
+  face.
+- The faces are asked for with `ovos.face.expression`, the names from
+  [the expressions sheet](https://github.com/emkay-voice/design/tree/main/faces). A face that can't draw one of
+  them draws the nearest it has.
+- Every bus message it sends and hears is in
+  [docs/bus.yaml](https://github.com/emkay-voice/ovos-skill-funny-faces/blob/main/docs/bus.yaml).
+
+The faces: surprised, laughing, proud, wink, singing, in love, almost, pondering, thinking, out of breath, rolling
+its eyes, cross-eyed, dizzy, confused, crazy, evil, happy, sad, shy, skeptical, yawning, tired and sleepy.
+
+## Languages
+
+English and Danish. The other languages Emkay speaks come when the remarks have been settled.
+
+## Category
+
+**Entertainment**
+
+## Tags
+
+#face #expressions #fun #kids
+
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Store & Skills](https://github.com/orgs/emkay-voice/discussions/categories/store-skills) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-skill-funny-faces/issues).
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen.

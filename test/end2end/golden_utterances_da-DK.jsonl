@@ -1,0 +1,16 @@
+{"utterance": "vis dine ansigter", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent"}
+{"utterance": "vis alle dine ansigter", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent"}
+{"utterance": "vis mig dine ansigter", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent"}
+{"utterance": "vis os nogle af dine ansigter", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent"}
+{"utterance": "hvilke ansigter kan du lave", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent"}
+{"utterance": "vis mig alle dine ansigter", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent"}
+{"utterance": "lav alle dine ansigter", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent"}
+{"utterance": "lav et sjovt ansigt", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent"}
+{"utterance": "lav en grimasse", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent"}
+{"utterance": "vis mig et sjovt ansigt", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent"}
+{"utterance": "se overrasket ud", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent"}
+{"utterance": "kan du se træt ud", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent"}
+{"utterance": "lav et forvirret ansigt", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent"}
+{"utterance": "kan du blinke", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
+{"utterance": "kan du skele", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
+{"utterance": "kan du himle med øjnene", "lang": "da-DK", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent"}
