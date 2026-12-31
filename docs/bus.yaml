@@ -11,6 +11,7 @@ emits:
     data:
       steps: "[{name, seconds}] – one expression from the screen's list"
       name: "rest – back to the usual face"
+      show: "true with a face – a screen that writes speech bubbles takes a lingering one away, so the face is seen big"
   mycroft.audio.speech.stop:
     when: "\"next\", \"again\" or \"stop\" is said while a remark is being spoken"
   speak:

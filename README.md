@@ -34,7 +34,8 @@ Only the faces that are easy to tell apart are in the game, and only those the s
 
 - **The face first, then the remark.** Each face is shown on its own for a couple of seconds before the remark is
   said. A screen that writes what is said in a speech bubble (as [ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web)
-  does) makes the face small while it speaks, so the face is seen big first.
+  does) makes the face small while it speaks, so the face is seen big first. Each face is sent with `"show": true`,
+  which tells such a screen to take away a bubble that is only lingering.
 - **The screen says which faces it has.** Before it starts, the skill asks with `ovos.face.get` and reads the list
   of expressions from `ovos.face.state`. When the answer has no list, it uses its own. A face the screen has that the
   skill has no remarks for is shown with its name.

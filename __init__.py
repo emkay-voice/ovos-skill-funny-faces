@@ -155,7 +155,8 @@ class FunnyFacesSkill(ConversationalSkill):
     # ------------------------------------------------------------------
     # the face
     def _show_face(self, face: str):
-        self.bus.emit(Message(FACE_MESSAGE, {"steps": [{"name": face, "seconds": HOLD_SECONDS}]}))
+        # show: a screen that writes speech bubbles takes a lingering one away, so the face is seen big
+        self.bus.emit(Message(FACE_MESSAGE, {"steps": [{"name": face, "seconds": HOLD_SECONDS}], "show": True}))
 
     def _rest(self):
         self.bus.emit(Message(FACE_MESSAGE, {"name": "rest"}))

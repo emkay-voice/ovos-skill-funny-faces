@@ -144,3 +144,11 @@ def test_it_only_listens_while_the_faces_are_shown(skill):
     assert not skill.can_converse(message)
     assert not skill.converse(message)
     assert not skill.can_stop(message)
+
+
+def test_a_face_asks_to_be_seen_big(skill):
+    sent = []
+    skill.bus.on(package.FACE_MESSAGE, lambda m: sent.append(m.data))
+    skill.handle_funny(Message("x"))
+    assert sent[0]["show"] is True
+    assert "show" not in sent[-1]        # rest
