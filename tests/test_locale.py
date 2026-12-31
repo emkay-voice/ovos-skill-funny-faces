@@ -10,7 +10,11 @@ from conftest import LANGS, ROOT
 
 TEXTS = ["intro.dialog", "intro_all.dialog", "more.dialog", "bye.dialog", "all_shown.dialog", "unnamed.dialog",
          "unknown_face.dialog", "no_face.dialog", "again.voc", "next.voc", "stop.voc", "tour.intent",
-         "tour_all.intent", "funny.intent", "named.intent", "verb.intent", "face.entity", "skill.json"]
+         "tour_all.intent", "funny.intent", "named.intent", "verb.intent", "face.entity", "skill.json",
+         "guess.intent", "give_up.voc", "guess_intro.dialog", "guess_question.dialog", "guess_next.dialog",
+         "guess_wrong.dialog", "guess_right.dialog", "guess_reveal.dialog", "guess_score.dialog",
+         "guess_all.dialog", "guess_none.dialog", "guess_again.dialog", "guess_no_face.dialog"]
+INTENTS = ["tour.intent", "tour_all.intent", "funny.intent", "named.intent", "verb.intent", "guess.intent"]
 
 
 def lines(lang, name):
@@ -29,6 +33,7 @@ def test_every_text(lang):
     for face in FACES:
         assert len(lines(lang, f"face_{face}.dialog")) >= 2, f"{lang}: face_{face}.dialog"
         assert lines(lang, f"face_{face}.voc"), f"{lang}: face_{face}.voc"
+        assert len(lines(lang, f"name_{face}.dialog")) == 1, f"{lang}: name_{face}.dialog"
 
 
 @pytest.mark.parametrize("lang", LANGS)
@@ -58,7 +63,7 @@ def test_every_verb_names_a_face(lang):
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_no_line_is_one_word_and_a_slot(lang):
-    for name in ("tour.intent", "tour_all.intent", "funny.intent", "named.intent", "verb.intent"):
+    for name in INTENTS:
         for line in lines(lang, name):
             assert not re.fullmatch(r"\S+ {\w+}|{\w+} \S+|{\w+}", line), f"{lang}/{name}: {line}"
 
@@ -86,7 +91,7 @@ def test_golden_utterances_are_the_skills_own(lang):
     rows = [json.loads(x) for x in
             (ROOT / "test" / "end2end" / f"golden_utterances_{lang}.jsonl").read_text(encoding="utf-8").splitlines()]
     intents = {r["intent_label"] for r in rows}
-    assert intents == {"tour.intent", "tour_all.intent", "funny.intent", "named.intent", "verb.intent"}
+    assert intents == set(INTENTS)
     entity = lines(lang, "face.entity")
     for row in rows:
         assert row["lang"] == lang and row["skill_id"] == "ovos-skill-funny-faces.emkay-voice"
@@ -95,21 +100,24 @@ def test_golden_utterances_are_the_skills_own(lang):
         assert row["utterance"] in sentences + filled, row["utterance"]
 
 
-#: Sentences other skills Emkay has must keep: knockknock, about-emkay and fart.
+#: Sentences other skills Emkay has must keep: knockknock, about-emkay, fart, and the other guessing games
+#: (draw and guess has "let's guess {category}", code breaker "guess my code").
 #: None of them may be one of ours.
 OTHERS = {
     "da-DK": ["sig noget sjovt", "få mig til at grine", "den var sjov", "fortæl en vittighed", "hvem er du",
-              "hvad er du", "prut", "lav en prut", "kan du prutte", "stop prutterne"],
+              "hvad er du", "prut", "lav en prut", "kan du prutte", "stop prutterne", "lad os gætte dyr",
+              "gæt tegningen", "gæt min kode", "tegn og gæt"],
     "en-US": ["say something funny", "make me laugh", "that was funny", "tell me a joke", "who are you",
-              "what are you", "fart", "can you fart", "stop farting"],
+              "what are you", "fart", "can you fart", "stop farting", "let's guess animals",
+              "guess the drawing", "guess my code", "draw and guess"],
 }
 
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_none_of_the_other_skills_sentences_are_ours(lang):
-    ours = {s for name in ("tour.intent", "tour_all.intent", "funny.intent", "verb.intent")
+    ours = {s for name in ("tour.intent", "tour_all.intent", "funny.intent", "verb.intent", "guess.intent")
             for line in lines(lang, name) for s in expand(line)}
     for sentence in OTHERS[lang]:
         assert sentence not in ours
-        # every sentence of ours names a face, the faces, or a face's verb
-        assert not any(w in sentence.split() for w in ("ansigt", "ansigter", "face", "faces"))
+    # "let's guess {category}" would take "let's guess faces": none of ours starts that way
+    assert not any(s.startswith(("lad os gætte", "let's guess")) for s in ours)

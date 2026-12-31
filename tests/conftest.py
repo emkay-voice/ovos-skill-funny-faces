@@ -60,6 +60,9 @@ def skill(monkeypatch):
     s.speak = speak
     s.speak_dialog = lambda key, data=None, *a, **k: s.log.append(("say", key))
     s.ask_yesno = lambda prompt, *a, **k: (s.log.append(("ask", prompt)), s.replies.pop(0) if s.replies else None)[1]
+    s.get_response = lambda dialog="", *a, **k: (s.log.append(("listen", dialog)),
+                                                 s.replies.pop(0) if s.replies else None)[1]
+    monkeypatch.setattr(package.random, "sample", lambda items, n: list(items)[:n])
     yield s
     s.shutdown()
 

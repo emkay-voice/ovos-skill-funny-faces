@@ -12,7 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 """Funny faces: the face on the screen shows what it can, one face at a time,
-with a dry remark for each.
+with a dry remark for each - or makes a face and lets you guess which.
 
 Each face is shown on its own first, for a moment, and the remark comes after:
 a screen that writes what is said in a speech bubble makes the face small while
@@ -53,6 +53,23 @@ NOT_FACES = {
     "look-left", "look-right", "look-up", "look-down",
     "glance-left", "glance-right", "glance-up", "glance-down",
 }
+
+#: Faces for the guessing game: those that are easy to tell apart.
+GUESS_FACES = [
+    "surprised", "laughing", "proud", "wink", "singing", "loving", "thinking",
+    "eye-roll", "cross-eyed", "dizzy", "confused", "crazy", "evil", "happy",
+    "sad", "shy", "skeptical", "yawning", "sleepy",
+]
+#: Guesses close enough to count as right.
+CLOSE = {
+    "sleepy": {"tired", "yawning"}, "yawning": {"sleepy", "tired"},
+    "thinking": {"pondering"}, "happy": {"laughing", "proud", "loving"},
+    "laughing": {"happy"}, "proud": {"happy"}, "loving": {"happy"},
+    "crazy": {"dizzy"}, "dizzy": {"crazy", "cross-eyed"}, "cross-eyed": {"dizzy"},
+    "skeptical": {"confused"}, "confused": {"skeptical"},
+}
+#: faces in a round of the guessing game
+ROUND = 5
 
 #: faces in a row before it asks whether you want more
 BATCH = 8
@@ -120,6 +137,10 @@ class FunnyFacesSkill(ConversationalSkill):
             if self.voc_match(utterance, f"face_{face}"):
                 return face
         return None
+
+    def _faces_in(self, utterance: str) -> set:
+        """Every face named in what was said."""
+        return {face for face in FACES if self.voc_match(utterance, f"face_{face}")}
 
     def _remark(self, face: str) -> str:
         """A remark for the face, not the one said last time for it."""
@@ -191,7 +212,78 @@ class FunnyFacesSkill(ConversationalSkill):
             self._end()
 
     # ------------------------------------------------------------------
+    # the guessing game: it makes a face, you say which
+    def is_right(self, face: str, answer: Optional[str]) -> bool:
+        guessed = self._faces_in(answer or "")
+        return face in guessed or bool(guessed & CLOSE.get(face, set()))
+
+    def _guess(self, face: str, question: str) -> Optional[int]:
+        """One face: the question, then the face, big, while it listens. Two tries.
+        1 when guessed, 0 when not, None when stopped."""
+        self._rest()
+        for attempt in (1, 2):
+            self.speak_dialog(question, wait=True)
+            if self._stopped:
+                return None
+            self._show_face(face)
+            answer = self.get_response(num_retries=0)
+            if self._stopped:
+                return None
+            if answer and not self.voc_match(answer, "give_up"):
+                if self.is_right(face, answer):
+                    self.speak_dialog("guess_right", wait=True)
+                    self._show_face(face)
+                    self.speak(self._remark(face), wait=True)
+                    return 1
+                if attempt == 1:
+                    question = "guess_wrong"
+                    continue
+            break
+        self.speak_dialog("guess_reveal", {"name": self.resources.render_dialog(f"name_{face}")}, wait=True)
+        return 0
+
+    def play_round(self, pool: List[str], count: int) -> Optional[int]:
+        """A round of ``count`` faces from ``pool``: the score, or None when stopped."""
+        score = 0
+        for i, face in enumerate(random.sample(pool, count)):
+            result = self._guess(face, "guess_question" if i == 0 else "guess_next")
+            if result is None:
+                return None
+            score += result
+        return score
+
+    def play(self, pool: List[str]):
+        count = min(ROUND, len(pool))
+        self._begin()
+        try:
+            self.speak_dialog("guess_intro", {"count": count}, wait=True)
+            while not self._stopped:
+                score = self.play_round(pool, count)
+                if score is None:
+                    return
+                self._rest()
+                self.speak_dialog("guess_score", {"score": score, "count": count}, wait=True)
+                if score == count:
+                    self.speak_dialog("guess_all", wait=True)
+                elif score == 0:
+                    self.speak_dialog("guess_none", wait=True)
+                if self.ask_yesno("guess_again") != "yes":
+                    if not self._stopped:
+                        self.speak_dialog("bye")
+                    return
+        finally:
+            self._end()
+
+    # ------------------------------------------------------------------
     # intents
+    @intent_handler("guess.intent")
+    def handle_guess(self, message: Message):
+        faces = self.available_faces()
+        if faces is None:
+            return self.speak_dialog("guess_no_face")
+        pool = [f for f in GUESS_FACES if f in faces] or list(GUESS_FACES)
+        self.play(pool)
+
     @intent_handler("tour.intent")
     def handle_tour(self, message: Message):
         faces = self.available_faces()

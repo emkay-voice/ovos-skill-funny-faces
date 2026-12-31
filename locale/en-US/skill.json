@@ -6,20 +6,22 @@
   "license": "Apache-2.0",
   "author": "emkay-voice",
   "name": "Funny faces",
-  "description": "The face on the screen shows its faces, one at a time, with a dry remark for each.",
+  "description": "The face on the screen shows its faces, one at a time, with a dry remark for each. Or makes a face for you to guess.",
   "examples": [
     "Show me your faces",
     "Show me all your faces",
     "Make a funny face",
     "Look surprised for me",
-    "Can you wink"
+    "Can you wink",
+    "Guess a face"
   ],
   "tags": [
     "emkay",
     "face",
     "expressions",
     "fun",
-    "kids"
+    "kids",
+    "game"
   ],
   "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
 }

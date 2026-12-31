@@ -1,6 +1,6 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png' card_color='#FF7043' width='50' height='50' style='vertical-align:bottom'/> Funny Faces
 
-The face on the screen shows its faces, one at a time, with a dry remark for each. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS with a face on its screen.
+The face on the screen shows its faces, one at a time, with a dry remark for each – or makes a face and lets you guess which. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS with a face on its screen.
 
 > **Alpha** – it works, but it may still change. Only English and Danish so far.
 
@@ -11,6 +11,7 @@ The face on the screen shows its faces, one at a time, with a dry remark for eac
 - "Make a funny face" – one face at random
 - "Look surprised for me", "Make a sleepy face" – the face you ask for
 - "Can you wink?", "Can you cross your eyes?", "Can you roll your eyes?"
+- "Guess a face", "Let's play guess the face" – the guessing game
 
 While the faces are shown:
 
@@ -19,6 +20,15 @@ While the faces are shown:
 - "Stop" – it stops at once
 
 It always ends with its usual face.
+
+## Guess a face
+
+It asks "What face is this?", makes a face, and listens while the face is big on the screen. Say what you see:
+"surprised", "you're winking", "it looks sleepy". A wrong guess gets one more try; "I don't know" or "skip" gives
+the answer. A guess close enough counts, such as "tired" for sleepy. Five faces make a round, and then you hear how
+many you got and whether you want another.
+
+Only the faces that are easy to tell apart are in the game, and only those the screen can draw.
 
 ## How it works
 
