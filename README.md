@@ -1,6 +1,6 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png' card_color='#FF7043' width='50' height='50' style='vertical-align:bottom'/> Funny Faces
 
-The face on the screen shows its faces, one at a time, with a dry remark for each – or makes a face and lets you guess which. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS with a face on its screen.
+The face on the screen shows its faces, one at a time, with a dry remark for each – or makes a face and lets you guess which. Made for [Emkay](https://emkay.ai), works on OpenVoiceOS with a face that answers its messages – today [ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web) (see [Which faces it works with](#which-faces-it-works-with)).
 
 > **Alpha** – it works, but it may still change.
 
@@ -51,6 +51,21 @@ Only the faces that are easy to tell apart are in the game, and only those the s
 
 The faces: surprised, laughing, proud, wink, singing, in love, almost, pondering, thinking, out of breath, rolling
 its eyes, cross-eyed, dizzy, confused, crazy, evil, happy, sad, shy, skeptical, yawning, tired and sleepy.
+
+## Which faces it works with
+
+The face messages it uses are not an OpenVoiceOS standard yet.
+
+- **Today:** [ovos-gui-web](https://github.com/emkay-voice/ovos-gui-web), the screen Emkay uses. It answers
+  `ovos.face.get` with its list of expressions, draws all 23 faces, and knows `"show": true`. visage's names
+  (`visage.face.get`, `visage.face.state`) are heard too, but it has not been tried with visage.
+- **Other screens and faces** (a Mark 1 faceplate, LEDs, another GUI): nothing answers, so the skill says it is
+  making a face you can't see.
+- **The proposed standard:** OVOS-FACE-1 in [OpenVoiceOS/architecture#303](https://github.com/OpenVoiceOS/architecture/pull/303)
+  is a face spec of its own, not part of GUI-1. It uses `ovos.face.cue` with 11 expressions and fallbacks, and has
+  no way to ask a face what it can draw. It is not settled. When it is, the skill will also send a cue with the
+  nearest expression, so a face that follows it reacts too
+  ([#4](https://github.com/emkay-voice/ovos-skill-funny-faces/issues/4)).
 
 ## Languages
 
