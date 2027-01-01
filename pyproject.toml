@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-skill-funny-faces"
-version = "0.1.0a2"
+version = "0.1.0a3"
 description = "The face on the screen shows its faces, one at a time, with a dry remark for each, and a game of guessing them. Made for Emkay, works on any OpenVoiceOS"
 readme = "README.md"
 license = {text = "Apache-2.0"}
