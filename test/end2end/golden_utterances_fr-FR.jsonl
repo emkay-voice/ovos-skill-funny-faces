@@ -1,0 +1,12 @@
+{"utterance": "montre moi tes têtes", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "quelles têtes sais-tu faire", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "montre moi toutes tes têtes", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "fais toutes tes têtes", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "fais une tête rigolote", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "fais une grimace", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "fais une tête triste", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "prends un air surpris", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "tu peux faire un clin d'œil", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "tu peux loucher", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "devine la tête", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}
+{"utterance": "jouons à devine la tête", "lang": "fr-FR", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}

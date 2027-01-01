@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Facce buffe",
+  "description": "La faccia sullo schermo mostra le sue facce, una alla volta, con un commento asciutto per ciascuna. Oppure fa una faccia da indovinare.",
+  "examples": [
+    "Mostrami le tue facce",
+    "Mostrami tutte le tue facce",
+    "Fai una faccia buffa",
+    "Fai la faccia sorpresa",
+    "Sai fare l'occhiolino",
+    "Indovina la faccia"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids",
+    "game"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}

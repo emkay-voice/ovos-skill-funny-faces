@@ -1,0 +1,12 @@
+{"utterance": "enséñame tus caras", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "qué caras sabes poner", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "enséñame todas tus caras", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "pon todas tus caras", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "pon una cara graciosa", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "haz una mueca", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "pon cara de sorprendido", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "pon una cara triste", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "puedes guiñar un ojo", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "puedes ponerte bizco", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "adivina la cara", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}
+{"utterance": "juguemos a adivina la cara", "lang": "es-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}

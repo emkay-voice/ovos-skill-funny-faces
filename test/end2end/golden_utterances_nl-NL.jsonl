@@ -1,0 +1,12 @@
+{"utterance": "laat me je gezichten zien", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "welke gezichten kun je trekken", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "laat me al je gezichten zien", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "trek al je gezichten", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "trek een grappig gezicht", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "trek een raar gezicht", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "trek een verrast gezicht", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "kijk eens verdrietig", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "kun je knipogen", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "kun je scheel kijken", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "raad het gezicht", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}
+{"utterance": "speel raad het gezicht", "lang": "nl-NL", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}

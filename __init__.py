@@ -28,7 +28,9 @@ import threading
 from typing import List, Optional
 
 from ovos_bus_client.message import Message
-from ovos_workshop.decorators import intent_handler
+from ovos_utils.ocp import MediaEntry, MediaType, PlaybackType, PlayerState
+from ovos_workshop.decorators import intent_handler, ocp_search
+from ovos_workshop.skills.common_play import OVOSCommonPlaybackSkill
 from ovos_workshop.skills.converse import ConversationalSkill
 
 FACE_MESSAGE = "ovos.face.expression"
@@ -37,6 +39,10 @@ FACE_ASK = ("ovos.face.get", "visage.face.get")
 FACE_ANSWERS = ("ovos.face.state", "ovos.face.get.response",
                 "visage.face.state", "visage.face.get.response")
 STOP_SPEAKING = "mycroft.audio.speech.stop"
+ICON = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+#: what OCP plays: "play guess a face" and "play funny faces" (OCP takes every "play ...")
+OCP_GAME = "funny-faces:guess"
+OCP_TOUR = "funny-faces:tour"
 
 #: The faces on the tour, each with remarks (``face_<name>.dialog``) and the
 #: words for it (``face_<name>.voc``). The names are those on ovos-gui-web's
@@ -96,8 +102,16 @@ def tour_faces(expressions: Optional[List[str]]) -> List[str]:
     return known + list(dict.fromkeys(new))
 
 
-class FunnyFacesSkill(ConversationalSkill):
-    """Show the screen's faces: all of them, some, one at random, or one asked for."""
+class FunnyFacesSkill(ConversationalSkill, OVOSCommonPlaybackSkill):
+    """Show the screen's faces: all of them, some, one at random, or one asked for - or
+    play guess a face. Also a game for OCP, which takes every sentence that starts with "play"."""
+
+    def __init__(self, *args, **kwargs):
+        self._ocp_uri = OCP_GAME
+        kwargs.setdefault("supported_media", [MediaType.GAME, MediaType.GENERIC])
+        kwargs.setdefault("skill_icon", ICON)
+        super().__init__(*args, playback_handler=self._ocp_play, pause_handler=self._ocp_pause,
+                         resume_handler=self._ocp_resume, **kwargs)
 
     def initialize(self):
         self._expressions: Optional[List[str]] = None
@@ -110,6 +124,12 @@ class FunnyFacesSkill(ConversationalSkill):
         self._last_line = {}
         for name in FACE_ANSWERS:
             self.add_event(name, self.handle_face_state)
+        try:
+            names = [w for voc in ("play_game", "play_faces")
+                     for words in self.resources.load_vocabulary_file(voc) for w in words]
+            self.register_ocp_keyword(MediaType.GAME, "funny_faces_name", names)
+        except Exception as e:                      # an older OCP, or none
+            self.log.debug(f"no OCP keywords: {e}")
 
     # ------------------------------------------------------------------
     # which faces the screen has
@@ -187,6 +207,11 @@ class FunnyFacesSkill(ConversationalSkill):
     def _end(self):
         self._running = False
         self._rest()
+        # started by OCP: tell it the game is over, so "next", "pause" and "play" are its own again
+        playing = getattr(self, "_playing", None)
+        if playing is not None and playing.is_set():
+            playing.clear()
+            self.bus.emit(Message("ovos.common_play.player.state", {"state": PlayerState.STOPPED}))
 
     def show(self, faces: List[str], batch: Optional[int] = None):
         """Show the faces in turn. With a batch, asks after each whether you want more."""
@@ -276,6 +301,38 @@ class FunnyFacesSkill(ConversationalSkill):
                     return
         finally:
             self._end()
+
+    # ------------------------------------------------------------------
+    # OCP: "play guess a face", "play funny faces"
+    def _entry(self, uri: str, confidence: int) -> MediaEntry:
+        title = self.resources.render_dialog("title_game" if uri == OCP_GAME else "title_tour")
+        return MediaEntry(uri=uri, title=title, image=ICON, skill_icon=ICON, playback=PlaybackType.SKILL,
+                          media_type=MediaType.GAME, match_confidence=confidence)
+
+    @ocp_search()
+    def search_faces(self, phrase, media_type=MediaType.GENERIC):
+        """"play guess a face" -> the game, "play funny faces" -> the faces in turn."""
+        for voc, uri in (("play_game", OCP_GAME), ("play_faces", OCP_TOUR)):
+            if self.voc_match(phrase, voc, lang=self.lang):
+                game = media_type in (MediaType.GAME, MediaType.GENERIC)
+                confidence = 100 if game else 60
+                self._ocp_uri = uri
+                return [self._entry(uri, confidence)]
+        return []
+
+    def _ocp_play(self, message=None):
+        media = (message.data.get("media") or {}) if message else {}
+        uri = media.get("uri") or self._ocp_uri
+        handler = self.handle_guess if uri == OCP_GAME else self.handle_tour
+        # in a thread of its own: OCP hears at once that it plays, and "stop" reaches the game
+        threading.Thread(target=handler, args=(message or Message("ocp"),), daemon=True).start()
+
+    def _ocp_pause(self, message=None):
+        self.stop()
+        return True
+
+    def _ocp_resume(self, message=None):
+        return True
 
     # ------------------------------------------------------------------
     # intents

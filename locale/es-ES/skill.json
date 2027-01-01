@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Caras graciosas",
+  "description": "La cara de la pantalla muestra sus caras, una a una, con un comentario seco para cada una. O pone una cara para que la adivines.",
+  "examples": [
+    "Enséñame tus caras",
+    "Enséñame todas tus caras",
+    "Pon una cara graciosa",
+    "Pon cara de sorprendido",
+    "Puedes guiñar un ojo",
+    "Adivina la cara"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids",
+    "game"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}

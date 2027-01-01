@@ -16,6 +16,12 @@ emits:
     when: "\"next\", \"again\" or \"stop\" is said while a remark is being spoken"
   speak:
     when: a remark for a face, the questions between faces and in the game, and the answer when no face is there
+  ovos.common_play.register_keyword:
+    when: at start, the names of the game for OCP (play_game.voc, play_faces.voc)
+  ovos.common_play.player.state:
+    when: a game started by OCP ("play guess a face") is over, so OCP's own "next", "pause" and "play" work again
+    data:
+      state: "0 – stopped"
   mycroft.mic.listen:
     when: in the guessing game, after the face is shown, to hear the guess
 
@@ -28,3 +34,12 @@ listens:
     does: the same, under visage's name
   visage.face.get.response:
     does: the same, under visage's name
+  ovos.common_play.query:
+    does: answers OCP's search for "play guess a face" and "play funny faces" with a game (through ovos-workshop)
+    reply: "ovos.common_play.query.response – the game, as a media entry"
+  ovos.common_play.{skill_id}.play:
+    does: starts the game or the faces that OCP chose (through ovos-workshop)
+  ovos.common_play.{skill_id}.stop:
+    does: stops them at once (through ovos-workshop)
+  ovos.common_play.{skill_id}.pause:
+    does: stops them too

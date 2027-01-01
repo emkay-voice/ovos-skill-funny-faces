@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Têtes rigolotes",
+  "description": "Le visage à l'écran montre ses têtes, une par une, avec une remarque pince-sans-rire pour chacune. Ou il fait une tête que tu dois deviner.",
+  "examples": [
+    "Montre-moi tes têtes",
+    "Montre-moi toutes tes têtes",
+    "Fais une tête rigolote",
+    "Fais une tête surprise",
+    "Tu peux faire un clin d'œil",
+    "Devine la tête"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids",
+    "game"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}

@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Aurpegi barregarriak",
+  "description": "Pantailako aurpegiak bere aurpegiak erakusten ditu, banan-banan, bakoitzarentzat iruzkin lehor batekin. Edo aurpegi bat egiten du zuk asma dezazun.",
+  "examples": [
+    "Erakutsi zure aurpegiak",
+    "Erakutsi zure aurpegi guztiak",
+    "Egin aurpegi barregarri bat",
+    "Jarri aurpegi harritua",
+    "Begi keinua egin dezakezu",
+    "Asmatu aurpegia"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids",
+    "game"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}

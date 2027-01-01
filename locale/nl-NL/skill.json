@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Grappige gezichten",
+  "description": "Het gezicht op het scherm laat zijn gezichten zien, een voor een, met een droge opmerking bij elk. Of het trekt een gezicht dat jij moet raden.",
+  "examples": [
+    "Laat me je gezichten zien",
+    "Laat me al je gezichten zien",
+    "Trek een grappig gezicht",
+    "Trek een verrast gezicht",
+    "Kun je knipogen",
+    "Raad het gezicht"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids",
+    "game"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}
