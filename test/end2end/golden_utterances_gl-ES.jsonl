@@ -1,0 +1,12 @@
+{"utterance": "ensíname as túas caras", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "que caras sabes poñer", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "ensíname todas as túas caras", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "pon todas as túas caras", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "pon unha cara graciosa", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "fai unha careta", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "pon cara de sorprendido", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "pon unha cara triste", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "podes chiscar un ollo", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "podes poñerte vesgo", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "adiviña a cara", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}
+{"utterance": "xoguemos a adiviña a cara", "lang": "gl-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}

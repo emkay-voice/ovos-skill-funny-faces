@@ -1,0 +1,12 @@
+{"utterance": "mostrami le tue facce", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "che facce sai fare", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "mostrami tutte le tue facce", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "fai tutte le tue facce", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "fai una faccia buffa", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "fai una smorfia", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "fai la faccia sorpresa", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "fai una faccia triste", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "sai fare l'occhiolino", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "sai incrociare gli occhi", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "indovina la faccia", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}
+{"utterance": "giochiamo a indovina la faccia", "lang": "it-IT", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}

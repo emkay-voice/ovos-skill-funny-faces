@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Roliga miner",
+  "description": "Ansiktet på skärmen visar sina miner, en i taget, med en torr kommentar till var och en. Eller gör en min som du ska gissa.",
+  "examples": [
+    "Visa mig dina miner",
+    "Visa mig alla dina miner",
+    "Gör en rolig min",
+    "Se överraskad ut",
+    "Kan du blinka",
+    "Gissa en min"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids",
+    "game"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}

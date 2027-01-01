@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Lustige Gesichter",
+  "description": "Das Gesicht auf dem Bildschirm zeigt seine Gesichter, eins nach dem anderen, mit einer trockenen Bemerkung zu jedem. Oder es macht ein Gesicht, das du raten sollst.",
+  "examples": [
+    "Zeig mir deine Gesichter",
+    "Zeig mir alle deine Gesichter",
+    "Mach ein lustiges Gesicht",
+    "Kannst du überrascht schauen",
+    "Kannst du zwinkern",
+    "Rate ein Gesicht"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids",
+    "game"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}

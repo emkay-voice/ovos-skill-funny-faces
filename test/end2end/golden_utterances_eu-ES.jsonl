@@ -1,0 +1,12 @@
+{"utterance": "erakutsi zure aurpegiak", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "zer aurpegi egin ditzakezu", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour.intent", "machine_generated": true}
+{"utterance": "erakutsi zure aurpegi guztiak", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "egin zure aurpegi guztiak", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "tour_all.intent", "machine_generated": true}
+{"utterance": "egin aurpegi barregarri bat", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "egin imintzio bat", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "funny.intent", "machine_generated": true}
+{"utterance": "jarri aurpegi harritua", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "egin aurpegi tristea bat", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "named.intent", "machine_generated": true}
+{"utterance": "begi keinua egin dezakezu", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "begiak gurutzatu ditzakezu", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "verb.intent", "machine_generated": true}
+{"utterance": "asmatu aurpegia", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}
+{"utterance": "jolastu asmatu aurpegia", "lang": "eu-ES", "skill_id": "ovos-skill-funny-faces.emkay-voice", "intent_label": "guess.intent", "machine_generated": true}

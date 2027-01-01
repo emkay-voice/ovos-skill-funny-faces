@@ -2,7 +2,7 @@
 
 The face on the screen shows its faces, one at a time, with a dry remark for each – or makes a face and lets you guess which. Made for [Emkay](https://emkay.ai), works on any OpenVoiceOS with a face on its screen.
 
-> **Alpha** – it works, but it may still change. Only English and Danish so far.
+> **Alpha** – it works, but it may still change.
 
 ## Examples
 
@@ -12,6 +12,8 @@ The face on the screen shows its faces, one at a time, with a dry remark for eac
 - "Look surprised for me", "Make a sleepy face" – the face you ask for
 - "Can you wink?", "Can you cross your eyes?", "Can you roll your eyes?"
 - "Guess a face", "Let's play guess the face" – the guessing game
+- "Play guess a face", "Play funny faces" – the same through OpenVoiceOS' media player (OCP), which takes every
+  sentence that starts with "play"
 
 While the faces are shown:
 
@@ -52,7 +54,11 @@ its eyes, cross-eyed, dizzy, confused, crazy, evil, happy, sad, shy, skeptical, 
 
 ## Languages
 
-English and Danish. The other languages Emkay speaks come when the remarks have been settled.
+All fourteen of Emkay's languages: Basque, Catalan, Danish, Dutch, English, French, Galician, German, Italian,
+Norwegian Bokmål, Portuguese (Brazil and Portugal), Spanish and Swedish. English and Danish are written by hand; the
+others are machine translated (Norwegian from Danish) and have two remarks for each face instead of three.
+Corrections from people who speak them are very welcome, here or through
+[OVOS Localize](https://openvoiceos.github.io/ovos-localize/).
 
 ## Category
 

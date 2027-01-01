@@ -1,0 +1,27 @@
+{
+  "skill_id": "ovos-skill-funny-faces.emkay-voice",
+  "source": "https://github.com/emkay-voice/ovos-skill-funny-faces",
+  "package_name": "ovos-skill-funny-faces",
+  "pip_spec": "ovos-skill-funny-faces",
+  "license": "Apache-2.0",
+  "author": "emkay-voice",
+  "name": "Caras engraçadas",
+  "description": "O rosto no ecrã mostra as suas caras, uma de cada vez, com um comentário seco para cada uma. Ou faz uma cara para adivinhares.",
+  "examples": [
+    "Mostra-me as tuas caras",
+    "Mostra-me todas as tuas caras",
+    "Faz uma cara engraçada",
+    "Faz cara de surpreso",
+    "Sabes piscar o olho",
+    "Adivinha a cara"
+  ],
+  "tags": [
+    "emkay",
+    "face",
+    "expressions",
+    "fun",
+    "kids",
+    "game"
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-funny-faces/main/icon.png"
+}

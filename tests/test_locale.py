@@ -13,7 +13,8 @@ TEXTS = ["intro.dialog", "intro_all.dialog", "more.dialog", "bye.dialog", "all_s
          "tour_all.intent", "funny.intent", "named.intent", "verb.intent", "face.entity", "skill.json",
          "guess.intent", "give_up.voc", "guess_intro.dialog", "guess_question.dialog", "guess_next.dialog",
          "guess_wrong.dialog", "guess_right.dialog", "guess_reveal.dialog", "guess_score.dialog",
-         "guess_all.dialog", "guess_none.dialog", "guess_again.dialog", "guess_no_face.dialog"]
+         "guess_all.dialog", "guess_none.dialog", "guess_again.dialog", "guess_no_face.dialog",
+         "play_game.voc", "play_faces.voc", "title_game.dialog", "title_tour.dialog"]
 INTENTS = ["tour.intent", "tour_all.intent", "funny.intent", "named.intent", "verb.intent", "guess.intent"]
 
 
@@ -113,11 +114,20 @@ OTHERS = {
 }
 
 
+#: How draw and guess's "let's guess {category}" starts in each language (ovos-skill-drawing).
+DRAW_AND_GUESS = {
+    "ca-ES": "endevinem", "da-DK": "lad os gætte", "de-DE": "lass uns", "en-US": "let's guess", "es-ES": "adivinemos",
+    "eu-ES": "asma ditzagun", "fr-FR": "devinons", "gl-ES": "adiviñemos", "it-IT": "indoviniamo",
+    "nb-NO": "la oss gjette", "nl-NL": "laten we", "pt-BR": "vamos adivinhar", "pt-PT": "vamos adivinhar",
+    "sv-SE": "låt oss gissa",
+}
+
+
 @pytest.mark.parametrize("lang", LANGS)
 def test_none_of_the_other_skills_sentences_are_ours(lang):
     ours = {s for name in ("tour.intent", "tour_all.intent", "funny.intent", "verb.intent", "guess.intent")
             for line in lines(lang, name) for s in expand(line)}
-    for sentence in OTHERS[lang]:
+    for sentence in OTHERS.get(lang, []):
         assert sentence not in ours
-    # "let's guess {category}" would take "let's guess faces": none of ours starts that way
-    assert not any(s.startswith(("lad os gætte", "let's guess")) for s in ours)
+    # draw and guess's "let's guess {category}" would take "let's guess faces": none of ours starts that way
+    assert not any(s.startswith(DRAW_AND_GUESS[lang]) for s in ours)
